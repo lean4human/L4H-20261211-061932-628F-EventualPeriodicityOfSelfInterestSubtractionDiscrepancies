@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061932-628F-EventualPeriodicityOfSelfInterestSubtractionDiscrepancies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a finite nonempty set of positive integers. Starting with a single heap of size $h\\in\\mathbb{N}_0$, two players alternate, each removing a legal amount $s\\in S$ with $s\\le h$ from the current heap and adding that amount to their own total. Play ends when there is no legal move, and each player's payoff is their own total.\n\nEach player fixes one tie-breaking convention for the whole game. Both maximize their own payoff under backward induction. When several moves give the same maximal personal payoff, a friendly player maximizes the other player's payoff and an antagonistic player minimizes it. Let $\\mathcal{T}=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$ be the four settings, with the first letter giving the starting player's convention. Write $o_X(h)$ for the ordered pair of pure subgame-perfect equilibrium payoffs under $X$, with the starting player's payoff first. For $X,Y\\in\\mathcal{T}$, put $\\Delta_{X,Y}(h)=o_Y(h)-o_X(h)$, where subtraction is coordinatewise in $\\mathbb{Z}^2$.\n\nFor every such $S$ and every $X,Y\\in\\mathcal{T}$, does there exist $H\\in\\mathbb{N}_0$ such that\n$$\n\\Delta_{X,Y}(h+2\\max S)=\\Delta_{X,Y}(h)\\qquad\\text{for every }h\\in\\mathbb{N}_0\\text{ with }h\\ge H?\n$$\nThe shift $2\\max S$ is required to be a period on this tail. A smaller period may also exist.",
+          "title": "Eventual periodicity of payoff discrepancies in self-interest subtraction games",
+          "value": "The question asks whether the largest allowed subtraction determines an eventual period for signed changes in the two players' equilibrium payoffs across deterministic tie-breaking settings."
+        },
+        "zh": {
+          "statement": "设 $S$ 为非空有限正整数集。两位玩家从大小为 $h\\in\\mathbb{N}_0$ 的单堆开始轮流行动。每次从当前堆中合法移去 $s\\in S$ 个筹码，其中 $s$ 不超过当前堆大小，并将取走的筹码计入自己的累计收益。无合法行动时游戏结束，每位玩家的收益为自己的累计总数。\n\n每位玩家在整局中始终采用同一种平局裁决规则。两人均按逆向归纳最大化自身收益。若多个行动都使自身收益达到最大值，友善规则选取使对手收益最大的行动，对抗规则选取使对手收益最小的行动。记 $\\mathcal{T}=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$ 为四种规则组合，其中首字母表示先手的规则。令 $o_X(h)$ 为规则组合 $X$ 下的纯策略子博弈精炼均衡收益对，先手收益在前。对 $X,Y\\in\\mathcal{T}$，令 $\\Delta_{X,Y}(h)=o_Y(h)-o_X(h)$，按坐标在 $\\mathbb{Z}^2$ 中相减。\n\n对每个这样的 $S$ 和每对 $X,Y\\in\\mathcal{T}$，是否都存在 $H\\in\\mathbb{N}_0$，使得\n$$\n\\Delta_{X,Y}(h+2\\max S)=\\Delta_{X,Y}(h)\\qquad\\text{对每个满足 }h\\ge H\\text{ 的 }h\\in\\mathbb{N}_0?\n$$\n要求 $2\\max S$ 是这段尾序列的一个周期，也允许存在更小的周期。",
+          "title": "自利减法游戏中收益差的最终周期性",
+          "value": "此问考察最大允许取数能否确定一个最终周期，使不同平局裁决规则组合下两位玩家的均衡收益差按该周期重复。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Six, Problem Two, on page twelve. The outcome function is given in Definition Two on pages four and five, and the signed discrepancy for the symmetric settings is defined on page three.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed Problem Two and defined the deterministic outcome function used in the question.",
+        "revision": "eb3d9c4101c2080c655f12b880c961a24c8477cb",
+        "sha256": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e"
+      },
+      "state": "preparing",
+      "target_digest": "2b1c4df7028cb4bf2e9bb7f7af26e3f7de053a87df6ab6f999226cb6df98a44f"
+    }
+  }
 }
