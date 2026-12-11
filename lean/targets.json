@@ -24,6 +24,30 @@
           "value": "此问考察最大允许取数能否确定一个最终周期，使不同平局裁决规则组合下两位玩家的均衡收益差按该周期重复。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero heaps and other heaps without moves return zero payoffs. The threshold itself is included. Identical settings give zero discrepancy and smaller tail periods are permitted.",
+        "correspondence": {
+          "conclusion": "There is a threshold for each move set and ordered comparison after which translating the heap by twice the largest move preserves both signed payoff differences.",
+          "correspondence": "A duplicate-free positive natural list represents the subtraction set. The natural recursion uses the dual setting and lexicographic payoff choice, and integer subtraction encodes the signed difference.",
+          "definitions": "Section One describes the single-heap scoring rules and gives the signed symmetric comparison. Definition Two makes the payoff recursion available for all four fixed convention pairs.",
+          "hypotheses": "Both players use the same finite nonempty positive move set. The source and destination settings each choose a fixed friendly or antagonistic rule for each player.",
+          "reviewer": "site-review-Ey3k63QTJK5Mendc2hgkKjgj52IHD-AC6RvHwsunxWQ",
+          "scope": "The four settings and comparison range come from Definition Two and nearby Conjecture Seventeen. The period condition is the one independently requested in Problem Two.",
+          "source_statement": "The four authors ask in Section Six, Problem Two, whether discrepancies in self-interest subtraction are eventually periodic with period twice the maximum allowed move."
+        },
+        "dependencies": "The source question uses the authors’ self-interest recurrence and the signed payoff comparison. The Lean target defines both internally and imports Mathlib for its underlying types and operations.",
+        "domains": "Heaps and accumulated payoffs are natural numbers. The setting for one game is a pair of Booleans. A discrepancy is a pair of signed integers.",
+        "evidence": {
+          "audit_sha256": "5c07b20d5135fc8d473ba93fcf2f4ada7655d648cc7181cda1477336d0a28438",
+          "owner_pull_request": 1,
+          "proposal_sha256": "630668236701fd6abc760e019581cb2b83973f225de8e1dfa7a613239097332d"
+        },
+        "nonvacuity": "Singleton positive move sets and every natural heap are admissible. The interval at or beyond a natural threshold is unbounded and the paper exhibits distinct payoffs under different settings.",
+        "preparer": "site-publication-eb3d9c4101c2080c655f12b880c961a24c8477cb",
+        "reviewer": "site-review-Ey3k63QTJK5Mendc2hgkKjgj52IHD-AC6RvHwsunxWQ",
+        "source_sha256": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e",
+        "target_digest": "2b1c4df7028cb4bf2e9bb7f7af26e3f7de053a87df6ab6f999226cb6df98a44f"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "eb3d9c4101c2080c655f12b880c961a24c8477cb",
         "sha256": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b1c4df7028cb4bf2e9bb7f7af26e3f7de053a87df6ab6f999226cb6df98a44f"
     }
   }
