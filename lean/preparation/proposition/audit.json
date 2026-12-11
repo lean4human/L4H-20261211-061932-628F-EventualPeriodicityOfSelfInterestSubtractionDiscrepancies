@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Heap zero has no legal move. A move equal to the current heap is legal and leaves a zero heap for the next player.",
+      "clause": "ruleset-and-heap",
+      "conclusion": "Each legal move removes pebbles from the shared heap and credits them to the mover. The outcome records each player’s own cumulative payoff.",
+      "definitions": "A list with distinct entries enumerates the common move set. The heap is the shared remaining number of pebbles.",
+      "dependencies": "The final list binders give the game domain. The fold’s guard gives immediate legality and its candidate credits the mover.",
+      "hypotheses": "The subtraction set is nonempty and positive, so its maximum exists. A legal move is in that set and is at most the current heap.",
+      "nonvacuity": "A singleton move set containing one and an initial heap of one satisfy the domain conditions and permit a legal removal.",
+      "quantifiers": "First quantify over every finite nonempty positive subtraction set. Heap sizes are natural numbers and include zero.",
+      "scope_and_credit": "The game is the symmetric move system in the original authors’ introduction. Their Problem Two uses a largest allowed move.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fold seed returns zero on both coordinates when no move is legal. Any positive legal move produces a strictly positive first coordinate and displaces it.",
+      "clause": "terminal-and-recursion",
+      "conclusion": "If the smaller outcome gives the new mover and opponent payoffs in that order, the parent swaps these payoffs and credits its own move.",
+      "definitions": "The current mover and opponent exchange roles in the smaller heap. The move is added to the former opponent coordinate of that continuation.",
+      "dependencies": "The natural recursion appends the outcome for the current heap at its own index. The default is defined, and legal continuation indices are in range.",
+      "hypotheses": "A positive legal move yields a strictly smaller natural heap, so the required continuation is present in the array of earlier heaps.",
+      "nonvacuity": "The heap containing exactly one pebble with one as the only move produces current-player payoff one and opponent payoff zero.",
+      "quantifiers": "For each heap and each convention pair the same recursion examines every legal removal from the current position.",
+      "scope_and_credit": "Definition Two gives the dual setting and the first and second payoff coordinates. The frozen recursion realizes that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exact tie in both coordinates gives the same payoff pair whichever move realizes it. The friendly and antagonistic choices are both defined.",
+      "clause": "fixed-tie-breaking",
+      "conclusion": "The fold selects the best first coordinate and the prescribed extremum of the second coordinate among moves attaining that first coordinate.",
+      "definitions": "The mover first maximizes its own payoff. The true Boolean selects the friendly maximum of the opponent payoff and false selects the antagonistic minimum.",
+      "dependencies": "Smaller-heap outcomes come from the fixed dual convention. The maximal first coordinate and extremal second coordinate are independent of the list order.",
+      "hypotheses": "The friend or antagonist comparison applies only when candidate and incumbent first coordinates agree, after filtering illegal moves.",
+      "nonvacuity": "Both Boolean choices occur among the four settings. The paper’s Table One gives a real difference in payoffs under the symmetric choices.",
+      "quantifiers": "Both convention components are fixed for every subposition. Their order follows whose turn it is in the current subgame.",
+      "scope_and_credit": "The original authors stipulated throughout-game commitments and their corresponding two extremum rules in Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the friendly-to-antagonistic comparison in Table One at heap fourteen, the second coordinate is negative one. The diagonal gives the zero pair.",
+      "clause": "settings-and-signed-discrepancy",
+      "conclusion": "The first signed coordinate compares the starters and the second compares the other players. Neither coordinate is truncated when negative.",
+      "definitions": "The two Booleans encode the starter and second player conventions. The integer pair is the destination payoff minus the source payoff in the same roles.",
+      "dependencies": "The signed definition casts each natural payoff to an integer before subtracting. Its outcomes depend only on the frozen recurrence.",
+      "hypotheses": "Both outcomes use the very same move list and initial heap. Their four possible convention pairs are those listed in Definition Two.",
+      "nonvacuity": "The paper’s Table One displays a nonzero difference, and distinct mixed as well as symmetric convention pairs are admitted.",
+      "quantifiers": "Every source and destination convention pair is quantified. Reversing their order negates the difference and identical settings give zero.",
+      "scope_and_credit": "The paper defines the signed symmetric comparison on page three and uses arbitrary convention comparisons in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first heap on the tail is included. A constant discrepancy has the required period too, and a smaller period is permitted.",
+      "clause": "eventual-period",
+      "conclusion": "The positive proposition equates the full signed discrepancy pair at the shifted heap and the original heap, with a common threshold for both coordinates.",
+      "definitions": "The shift is twice the maximum list element. Taking the maximum with initial value zero computes the largest element of each admissible set.",
+      "dependencies": "This equality depends on the self-interest outcome recurrence and signed subtraction. The zero-sum period mentioned by the paper is background.",
+      "hypotheses": "The finite nonempty positive move set makes the shift positive. The eventual equality uses the same move set and comparison at both heaps.",
+      "nonvacuity": "Nonempty positive move sets exist and every natural threshold has arbitrarily large natural heaps above it, so the tail condition is meaningful.",
+      "quantifiers": "For each move set and each ordered comparison there exists a natural threshold. The equality holds for every heap at least that threshold.",
+      "scope_and_credit": "The four cited authors pose the eventual-period question in Problem Two. It concerns a prescribed period on the tail and makes no claim about the least period.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "630668236701fd6abc760e019581cb2b83973f225de8e1dfa7a613239097332d",
+  "repository": "lean4human/L4H-20261211-061932-628F-EventualPeriodicityOfSelfInterestSubtractionDiscrepancies",
+  "reviewer_operation": "site-review-Ey3k63QTJK5Mendc2hgkKjgj52IHD-AC6RvHwsunxWQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the common finite positive ruleset, both players’ fixed tie-breaking commitments, the dual-setting payoff recursion, signed differences for every ordered pair of settings, and the requested tail equality at twice the maximum move. The source is independently numbered Problem Two in Section Six on page twelve. The same section separately asks about boundedness, extrema and the pre-period. The Lean proposition includes both signed coordinates and the entire eventual quantifier structure.",
+  "source_digest": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e",
+  "target_id": "proposition"
+}
