@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a finite nonempty set of positive integers. Starting with a single heap of size $h\\in\\mathbb{N}_0$, two players alternate, each removing a legal amount $s\\in S$ with $s\\le h$ from the current heap and adding that amount to their own total. Play ends when there is no legal move, and each player's payoff is their own total.",
+      "id": "ruleset-and-heap",
+      "lean_fragment": "  ∀ (moves : List Nat), moves ≠ [] → (∀ move ∈ moves, 0 < move) → moves.Nodup →\n    ∀ (source target : Bool × Bool), ∃ threshold : Nat, ∀ heap : Nat, threshold ≤ heap →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same set $S$ is used by both players. At a heap with no legal move the continuation outcome is $(0,0)$. Let $d(X)$ be the setting obtained by swapping the two entries of $X$. If $o_{d(X)}(h-s)=(a,b)$ after a legal removal $s$, the candidate payoff pair at heap $h$ is $(s+b,a)$. Select the largest first coordinate, and among candidates attaining it select the largest or smallest second coordinate according to the current player's fixed convention.",
+      "id": "terminal-and-recursion",
+      "lean_fragment": "  let terminal : Bool → Bool → Nat × Nat := fun _ _ => (0, 0)\n  let outcome := fun (moves : List Nat) (convention : Bool × Bool) (heap : Nat) =>\n    let history := Nat.rec (motive := fun _ => Array (Bool → Bool → Nat × Nat))\n      Array.empty\n      (fun currentHeap previous =>\n        previous.push (fun moverFriendly opponentFriendly =>\n          moves.foldl (fun (best : Nat × Nat) move =>\n            if 0 < move ∧ move ≤ currentHeap then\n              let continuation := (previous.getD (currentHeap - move) terminal)\n                opponentFriendly moverFriendly\n              let candidate := (move + continuation.2, continuation.1)\n              if best.1 < candidate.1 then candidate\n              else if candidate.1 < best.1 then best\n              else if moverFriendly then (best.1, max best.2 candidate.2)\n              else (best.1, min best.2 candidate.2)\n            else best) (0, 0)))\n      (heap + 1)\n    (history.getD heap terminal) convention.1 convention.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each player fixes one tie-breaking convention for the whole game. Both maximize their own payoff under backward induction. When several moves give the same maximal personal payoff, a friendly player maximizes the other player's payoff and an antagonistic player minimizes it.",
+      "id": "fixed-tie-breaking",
+      "lean_fragment": "              if best.1 < candidate.1 then candidate\n              else if candidate.1 < best.1 then best\n              else if moverFriendly then (best.1, max best.2 candidate.2)\n              else (best.1, min best.2 candidate.2)\n            else best) (0, 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{T}=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$ be the four settings, with the first letter giving the starting player's convention. Write $o_X(h)$ for the ordered pair of pure subgame-perfect equilibrium payoffs under $X$, with the starting player's payoff first. For $X,Y\\in\\mathcal{T}$, put $\\Delta_{X,Y}(h)=o_Y(h)-o_X(h)$, where subtraction is coordinatewise in $\\mathbb{Z}^2$.",
+      "id": "settings-and-signed-discrepancy",
+      "lean_fragment": "    (history.getD heap terminal) convention.1 convention.2\n  let discrepancy := fun (moves : List Nat) (source target : Bool × Bool) (heap : Nat) =>\n    let before := outcome moves source heap\n    let after := outcome moves target heap\n    (Int.ofNat after.1 - Int.ofNat before.1, Int.ofNat after.2 - Int.ofNat before.2)\n  ∀ (moves : List Nat), moves ≠ [] → (∀ move ∈ moves, 0 < move) → moves.Nodup →\n    ∀ (source target : Bool × Bool), ∃ threshold : Nat, ∀ heap : Nat, threshold ≤ heap →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $S$ and every $X,Y\\in\\mathcal{T}$, does there exist $H\\in\\mathbb{N}_0$ such that\n$$\n\\Delta_{X,Y}(h+2\\max S)=\\Delta_{X,Y}(h)\\qquad\\text{for every }h\\in\\mathbb{N}_0\\text{ with }h\\ge H?\n$$\nThe shift $2\\max S$ is required to be a period on this tail. A smaller period may also exist.",
+      "id": "eventual-period",
+      "lean_fragment": "  ∀ (moves : List Nat), moves ≠ [] → (∀ move ∈ moves, 0 < move) → moves.Nodup →\n    ∀ (source target : Bool × Bool), ∃ threshold : Nat, ∀ heap : Nat, threshold ≤ heap →\n      discrepancy moves source target (heap + 2 * moves.foldl max 0) =\n        discrepancy moves source target heap",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb3d9c4101c2080c655f12b880c961a24c8477cb",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks whether for each finite nonempty set of positive moves and each ordered comparison of fixed conventions there is a heap threshold beyond which both signed payoff differences repeat after a shift of twice the largest allowed move.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali posed Problem Two in Section Six and defined the outcome recurrence used in the question.",
+      "motivation": "The authors ask whether the fixed period familiar from zero-sum subtraction also governs how the two players’ self-interest payoffs change when their tie-breaking commitments change.",
+      "statement": "Let $S$ be a finite nonempty set of positive integers. Starting with a single heap of size $h\\in\\mathbb{N}_0$, two players alternate, each removing a legal amount $s\\in S$ with $s\\le h$ from the current heap and adding that amount to their own total. Play ends when there is no legal move, and each player's payoff is their own total.\n\nEach player fixes one tie-breaking convention for the whole game. Both maximize their own payoff under backward induction. When several moves give the same maximal personal payoff, a friendly player maximizes the other player's payoff and an antagonistic player minimizes it. Let $\\mathcal{T}=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$ be the four settings, with the first letter giving the starting player's convention. Write $o_X(h)$ for the ordered pair of pure subgame-perfect equilibrium payoffs under $X$, with the starting player's payoff first. For $X,Y\\in\\mathcal{T}$, put $\\Delta_{X,Y}(h)=o_Y(h)-o_X(h)$, where subtraction is coordinatewise in $\\mathbb{Z}^2$.\n\nFor every such $S$ and every $X,Y\\in\\mathcal{T}$, does there exist $H\\in\\mathbb{N}_0$ such that\n$$\n\\Delta_{X,Y}(h+2\\max S)=\\Delta_{X,Y}(h)\\qquad\\text{for every }h\\in\\mathbb{N}_0\\text{ with }h\\ge H?\n$$\nThe shift $2\\max S$ is required to be a period on this tail. A smaller period may also exist.",
+      "title": "Eventual periodicity of payoff discrepancies in self-interest subtraction games"
+    },
+    "zh": {
+      "contribution": "形式化命题对每个非空有限正整数减法集和每对有序的固定规则组合提问，是否存在一个堆大小阈值，使阈值起的两项带符号收益差在平移最大允许取数的两倍后同时重复。",
+      "credit": "第六节问题二由 Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 提出，收益递推见同一论文的定义二。",
+      "motivation": "作者在讨论零和减法游戏中已知的最终周期后，进一步问更换固定平局裁决规则所引起的两位玩家收益变化是否也会最终周期重复。",
+      "statement": "设 $S$ 为非空有限正整数集。两位玩家从大小为 $h\\in\\mathbb{N}_0$ 的单堆开始轮流行动。每次从当前堆中合法移去 $s\\in S$ 个筹码，其中 $s$ 不超过当前堆大小，并将取走的筹码计入自己的累计收益。无合法行动时游戏结束，每位玩家的收益为自己的累计总数。\n\n每位玩家在整局中始终采用同一种平局裁决规则。两人均按逆向归纳最大化自身收益。若多个行动都使自身收益达到最大值，友善规则选取使对手收益最大的行动，对抗规则选取使对手收益最小的行动。记 $\\mathcal{T}=\\{\\mathrm{FvF},\\mathrm{FvA},\\mathrm{AvF},\\mathrm{AvA}\\}$ 为四种规则组合，其中首字母表示先手的规则。令 $o_X(h)$ 为规则组合 $X$ 下的纯策略子博弈精炼均衡收益对，先手收益在前。对 $X,Y\\in\\mathcal{T}$，令 $\\Delta_{X,Y}(h)=o_Y(h)-o_X(h)$，按坐标在 $\\mathbb{Z}^2$ 中相减。\n\n对每个这样的 $S$ 和每对 $X,Y\\in\\mathcal{T}$，是否都存在 $H\\in\\mathbb{N}_0$，使得\n$$\n\\Delta_{X,Y}(h+2\\max S)=\\Delta_{X,Y}(h)\\qquad\\text{对每个满足 }h\\ge H\\text{ 的 }h\\in\\mathbb{N}_0?\n$$\n要求 $2\\max S$ 是这段尾序列的一个周期，也允许存在更小的周期。",
+      "title": "自利减法游戏中收益差的最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061932-628F-EventualPeriodicityOfSelfInterestSubtractionDiscrepancies",
+  "review_scope": {
+    "boundary_cases": "Zero heaps and other heaps without moves return zero payoffs. The threshold itself is included. Identical settings give zero discrepancy and smaller tail periods are permitted.",
+    "correspondence": {
+      "conclusion": "There is a threshold for each move set and ordered comparison after which translating the heap by twice the largest move preserves both signed payoff differences.",
+      "correspondence": "A duplicate-free positive natural list represents the subtraction set. The natural recursion uses the dual setting and lexicographic payoff choice, and integer subtraction encodes the signed difference.",
+      "definitions": "Section One describes the single-heap scoring rules and gives the signed symmetric comparison. Definition Two makes the payoff recursion available for all four fixed convention pairs.",
+      "hypotheses": "Both players use the same finite nonempty positive move set. The source and destination settings each choose a fixed friendly or antagonistic rule for each player.",
+      "reviewer": "site-review-Ey3k63QTJK5Mendc2hgkKjgj52IHD-AC6RvHwsunxWQ",
+      "scope": "The four settings and comparison range come from Definition Two and nearby Conjecture Seventeen. The period condition is the one independently requested in Problem Two.",
+      "source_statement": "The four authors ask in Section Six, Problem Two, whether discrepancies in self-interest subtraction are eventually periodic with period twice the maximum allowed move."
+    },
+    "dependencies": "The source question uses the authors’ self-interest recurrence and the signed payoff comparison. The Lean target defines both internally and imports Mathlib for its underlying types and operations.",
+    "domains": "Heaps and accumulated payoffs are natural numbers. The setting for one game is a pair of Booleans. A discrepancy is a pair of signed integers.",
+    "nonvacuity": "Singleton positive move sets and every natural heap are admissible. The interval at or beyond a natural threshold is unbounded and the paper exhibits distinct payoffs under different settings.",
+    "preparer": "site-publication-eb3d9c4101c2080c655f12b880c961a24c8477cb",
+    "reviewer": "site-review-Ey3k63QTJK5Mendc2hgkKjgj52IHD-AC6RvHwsunxWQ",
+    "source_sha256": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e",
+    "target_digest": "2b1c4df7028cb4bf2e9bb7f7af26e3f7de053a87df6ab6f999226cb6df98a44f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Six, Problem Two, on page twelve. The outcome function is given in Definition Two on pages four and five, and the signed discrepancy for the symmetric settings is defined on page three.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed Problem Two and defined the deterministic outcome function used in the question.",
+    "revision": "eb3d9c4101c2080c655f12b880c961a24c8477cb",
+    "sha256": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e"
+  },
+  "source_digest": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e",
+  "sources": {
+    "README.md": {
+      "sha256": "eb5f3111f016a6bf5394d3d6a2b5f3319ff2c9fc9ffa41cbaadb87f087f3f48e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let terminal : Bool → Bool → Nat × Nat := fun _ _ => (0, 0)\n  let outcome := fun (moves : List Nat) (convention : Bool × Bool) (heap : Nat) =>\n    let history := Nat.rec (motive := fun _ => Array (Bool → Bool → Nat × Nat))\n      Array.empty\n      (fun currentHeap previous =>\n        previous.push (fun moverFriendly opponentFriendly =>\n          moves.foldl (fun (best : Nat × Nat) move =>\n            if 0 < move ∧ move ≤ currentHeap then\n              let continuation := (previous.getD (currentHeap - move) terminal)\n                opponentFriendly moverFriendly\n              let candidate := (move + continuation.2, continuation.1)\n              if best.1 < candidate.1 then candidate\n              else if candidate.1 < best.1 then best\n              else if moverFriendly then (best.1, max best.2 candidate.2)\n              else (best.1, min best.2 candidate.2)\n            else best) (0, 0)))\n      (heap + 1)\n    (history.getD heap terminal) convention.1 convention.2\n  let discrepancy := fun (moves : List Nat) (source target : Bool × Bool) (heap : Nat) =>\n    let before := outcome moves source heap\n    let after := outcome moves target heap\n    (Int.ofNat after.1 - Int.ofNat before.1, Int.ofNat after.2 - Int.ofNat before.2)\n  ∀ (moves : List Nat), moves ≠ [] → (∀ move ∈ moves, 0 < move) → moves.Nodup →\n    ∀ (source target : Bool × Bool), ∃ threshold : Nat, ∀ heap : Nat, threshold ≤ heap →\n      discrepancy moves source target (heap + 2 * moves.foldl max 0) =\n        discrepancy moves source target heap\n",
+    "state": "preparing",
+    "target_digest": "2b1c4df7028cb4bf2e9bb7f7af26e3f7de053a87df6ab6f999226cb6df98a44f"
+  },
+  "target_id": "proposition"
+}
